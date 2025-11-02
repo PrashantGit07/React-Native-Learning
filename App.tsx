@@ -5,12 +5,18 @@ import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import HomeScreen from './screens/HomeScreen';
 import DetailsScreen from './screens/Dashboard';
+import ScrollBarSection from './screens/ScrollBarSection';
+import { FlatListSection } from './screens/FlatListSection';
+import UserInputPractices from './screens/UserInputRelated';
 
 //defining screeen types
 
 export type RootStackParamList = {
   Home: undefined;
   Details: { username?: string } | undefined
+  ScrollBarSection: { scrollName: string | undefined };
+  FlatListSection: { FlatListSection: string | undefined };
+  UserInputPractices: { UserInputPractices: string | undefined };
 }
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -39,11 +45,47 @@ const App = () => {
           component={DetailsScreen}
           options={{
             title: '📄 Details',
+            headerShown: false,
             headerStyle: { backgroundColor: 'orange' },
             headerTintColor: '#fff',
             headerTitleStyle: { fontWeight: 'bold' },
           }}
 
+        />
+        <Stack.Screen
+
+          name='ScrollBarSection'
+          component={ScrollBarSection}
+          options={{
+            title: '📄 Details',
+            headerShown: false,
+            headerStyle: { backgroundColor: 'orange' },
+            headerTintColor: '#fff',
+            headerTitleStyle: { fontWeight: 'bold' },
+          }}
+        />
+
+        <Stack.Screen
+          name='FlatListSection'
+          component={FlatListSection}
+          options={{
+            title: '📄 Details',
+            headerShown: false,
+            headerStyle: { backgroundColor: 'orange' },
+            headerTintColor: '#fff',
+            headerTitleStyle: { fontWeight: 'bold' },
+          }}
+        />
+
+        <Stack.Screen
+          name='UserInputPractices'
+          component={UserInputPractices}
+          options={{
+            headerShown: false,
+            headerStyle: { backgroundColor: 'skyblue' },
+            headerTintColor: '#995151ff',
+            headerTitleStyle: { fontWeight: 'bold' },
+          }}
         />
       </Stack.Navigator>
     </NavigationContainer>

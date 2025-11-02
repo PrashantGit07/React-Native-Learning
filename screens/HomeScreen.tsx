@@ -82,6 +82,31 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
 
                     />
                 </View>
+
+                <View>
+
+                    <Button
+                        title="Go to ScrollBar Section"
+                        onPress={() => navigation.navigate("ScrollBarSection", { scrollName: "Scroll Bar" })}
+                        color="Black"
+                    />
+                </View>
+                <View>
+
+                    <Button
+                        title="Go to FlatList Section"
+                        onPress={() => navigation.navigate("FlatListSection", { FlatListSection: "FlatList " })}
+                        color="green"
+                    />
+                </View>
+
+                <View>
+                    <Button
+                        title="User Inputs & Validation"
+                        onPress={() => navigation.navigate("UserInputPractices", { UserInputPractices: "User Input" })}
+                        color="dark-pink"
+                    />
+                </View>
             </ScrollView>
         </SafeAreaView>
     )
