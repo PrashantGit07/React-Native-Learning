@@ -107,6 +107,13 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
                         color="dark-pink"
                     />
                 </View>
+                <View>
+                    <Button
+                        title="Layout Practice"
+                        onPress={() => navigation.navigate("LayoutPractice", { layoutPracticeTitle: "Layout Practice" })}
+                        color="voilet"
+                    />
+                </View>
             </ScrollView>
         </SafeAreaView>
     )
