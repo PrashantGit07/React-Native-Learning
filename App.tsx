@@ -1,3 +1,5 @@
+import 'react-native-gesture-handler';
+
 import { Text, Image, Button, TouchableOpacity, Alert, TouchableHighlight, TouchableWithoutFeedback, View, Pressable, StyleSheet } from 'react-native'
 import React from 'react'
 import { SafeAreaView } from 'react-native-safe-area-context'
@@ -9,6 +11,8 @@ import ScrollBarSection from './screens/ScrollBarSection';
 import { FlatListSection } from './screens/FlatListSection';
 import UserInputPractices from './screens/UserInputRelated';
 import LayoutPractice from './screens/LayoutPractice';
+import BottomNavigator from './navigation/BottomNavigation';
+import DrawerNavigator from './navigation/DrawerNavigation';
 
 //defining screeen types
 
@@ -27,7 +31,7 @@ const App = () => {
 
   return (
     <NavigationContainer>
-      <Stack.Navigator>
+      {/* <Stack.Navigator>
         <Stack.Screen
 
           name='Home'
@@ -103,7 +107,11 @@ const App = () => {
         />
 
 
-      </Stack.Navigator>
+      </Stack.Navigator> */}
+
+      <BottomNavigator />
+
+      {/* <DrawerNavigator /> */}
     </NavigationContainer>
   )
 }
