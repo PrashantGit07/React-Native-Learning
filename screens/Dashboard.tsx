@@ -13,11 +13,14 @@ import {
     View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { useApp } from "../Context/AppContext";
 
 type Props = NativeStackScreenProps<RootStackParamList, "Details">;
 
 const DetailsScreen: React.FC<Props> = ({ navigation, route }) => {
-    const { username } = route.params || {};
+    // const { username } = route.params || {};
+
+    const { user, setUser } = useApp()
 
     const [visible, setVisible] = useState(false);
     const [loading, setLoading] = useState(true);
@@ -61,7 +64,9 @@ const DetailsScreen: React.FC<Props> = ({ navigation, route }) => {
                 }
             >
                 <Text style={styles.headerText}>Details Page</Text>
-                {username && <Text style={styles.subText}>Hello, {username} 👋</Text>}
+                {/* {username && <Text style={styles.subText}>Hello, {username} 👋</Text>} */}
+                <Text style={styles.subText}>Hello, {user ? user.name : "Aman"} 👋</Text>
+                <Text style={styles.subText}>Email: {user && user.email} 👋</Text>
 
                 <View style={styles.section}>
                     <Button title="Open Modal" onPress={() => setVisible(true)} />
@@ -87,6 +92,12 @@ const DetailsScreen: React.FC<Props> = ({ navigation, route }) => {
                     <Button
                         title="Show Activity Indicator Again"
                         onPress={showActivityIndicator}
+                    />
+                </View>
+                <View style={styles.section}>
+                    <Button
+                        title="Change Username"
+                        onPress={() => setUser({ name: "Alex", email: "alex@gmail.com" })}
                     />
                 </View>
 

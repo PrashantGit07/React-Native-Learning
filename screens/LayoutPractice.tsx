@@ -57,6 +57,7 @@ const LayoutPractice: React.FC<Props> = ({ navigation, route }) => {
                 contentContainerStyle={styles.scrollContainer}
                 showsVerticalScrollIndicator={false}
             >
+                <Button title="Go to Home" onPress={() => navigation.goBack()} />
                 {/* HEADER */}
                 <Text style={styles.headerText}>
                     {layoutPracticeTitle || "Layout Practice"} Screen

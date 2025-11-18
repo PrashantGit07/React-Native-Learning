@@ -13,6 +13,7 @@ import UserInputPractices from './screens/UserInputRelated';
 import LayoutPractice from './screens/LayoutPractice';
 import BottomNavigator from './navigation/BottomNavigation';
 import DrawerNavigator from './navigation/DrawerNavigation';
+import { AppProvider } from './Context/AppContext';
 
 //defining screeen types
 
@@ -30,89 +31,92 @@ const App = () => {
 
 
   return (
-    <NavigationContainer>
-      {/* <Stack.Navigator>
-        <Stack.Screen
+    <AppProvider>
+      <NavigationContainer>
+        <Stack.Navigator>
+          <Stack.Screen
 
-          name='Home'
-          component={HomeScreen}
-          options={{
-            title: '🏠 Home',
-            headerStyle: { backgroundColor: 'skyblue' },
-            headerTintColor: '#fff',
-            headerTitleStyle: { fontWeight: 'bold' },
-          }}
+            name='Home'
+            component={HomeScreen}
+            options={{
+              title: '🏠 Home',
+              headerStyle: { backgroundColor: 'skyblue' },
+              headerTintColor: '#fff',
+              headerTitleStyle: { fontWeight: 'bold' },
+            }}
 
-        />
+          />
 
-        <Stack.Screen
+          <Stack.Screen
 
-          name='Details'
-          component={DetailsScreen}
-          options={{
-            title: '📄 Details',
-            headerShown: false,
-            headerStyle: { backgroundColor: 'orange' },
-            headerTintColor: '#fff',
-            headerTitleStyle: { fontWeight: 'bold' },
-          }}
+            name='Details'
+            component={DetailsScreen}
+            options={{
+              title: '📄 Details',
+              headerShown: false,
+              headerStyle: { backgroundColor: 'orange' },
+              headerTintColor: '#fff',
+              headerTitleStyle: { fontWeight: 'bold' },
+            }}
 
-        />
-        <Stack.Screen
+          />
+          <Stack.Screen
 
-          name='ScrollBarSection'
-          component={ScrollBarSection}
-          options={{
-            title: '📄 Details',
-            headerShown: false,
-            headerStyle: { backgroundColor: 'orange' },
-            headerTintColor: '#fff',
-            headerTitleStyle: { fontWeight: 'bold' },
-          }}
-        />
+            name='ScrollBarSection'
+            component={ScrollBarSection}
+            options={{
+              title: '📄 Details',
+              headerShown: false,
+              headerStyle: { backgroundColor: 'orange' },
+              headerTintColor: '#fff',
+              headerTitleStyle: { fontWeight: 'bold' },
+            }}
+          />
 
-        <Stack.Screen
-          name='FlatListSection'
-          component={FlatListSection}
-          options={{
-            title: '📄 Details',
-            headerShown: false,
-            headerStyle: { backgroundColor: 'orange' },
-            headerTintColor: '#fff',
-            headerTitleStyle: { fontWeight: 'bold' },
-          }}
-        />
+          <Stack.Screen
+            name='FlatListSection'
+            component={FlatListSection}
+            options={{
+              title: '📄 Details',
+              headerShown: false,
+              headerStyle: { backgroundColor: 'orange' },
+              headerTintColor: '#fff',
+              headerTitleStyle: { fontWeight: 'bold' },
+            }}
+          />
 
-        <Stack.Screen
-          name='UserInputPractices'
-          component={UserInputPractices}
-          options={{
-            headerShown: false,
-            headerStyle: { backgroundColor: 'skyblue' },
-            headerTintColor: '#995151ff',
-            headerTitleStyle: { fontWeight: 'bold' },
-          }}
-        />
-
-
-        <Stack.Screen
-          name='LayoutPractice'
-          component={LayoutPractice}
-          options={{
-            headerShown: false,
-            headerStyle: { backgroundColor: 'skyblue' },
-            headerTintColor: '#8b1a1aff',
-            headerTitleStyle: { fontWeight: 'bold' },
-          }}
-        />
+          <Stack.Screen
+            name='UserInputPractices'
+            component={UserInputPractices}
+            options={{
+              headerShown: false,
+              headerStyle: { backgroundColor: 'skyblue' },
+              headerTintColor: '#995151ff',
+              headerTitleStyle: { fontWeight: 'bold' },
+            }}
+          />
 
 
-      </Stack.Navigator> */}
+          <Stack.Screen
+            name='LayoutPractice'
+            component={LayoutPractice}
+            options={{
+              headerShown: false,
+              headerStyle: { backgroundColor: 'skyblue' },
+              headerTintColor: '#8b1a1aff',
+              headerTitleStyle: { fontWeight: 'bold' },
+            }}
+          />
 
-      <BottomNavigator />
 
-      {/* <DrawerNavigator /> */}
-    </NavigationContainer>
+        </Stack.Navigator>
+
+        {/* <BottomNavigator /> */}
+
+        {/* <DrawerNavigator /> */}
+      </NavigationContainer>
+    </AppProvider>
+
   )
 }
 
